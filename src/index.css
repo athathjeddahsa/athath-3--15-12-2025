@@ -1,0 +1,64 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  font-family: 'Tajawal', system-ui, -apple-system, Arial, sans-serif;
+}
+
+html {
+  direction: rtl;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Tajawal', Arial, sans-serif;
+  direction: rtl;
+  background-color: #ffffff;
+}
+
+/* RTL specific adjustments */
+.space-x-reverse > * + * {
+  margin-left: 0;
+  margin-right: var(--tw-space-x-reverse);
+}
+
+/* Custom scrollbar for better UX */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #10b981;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #059669;
+}
+
+/* Smooth transitions only for interactive elements */
+button,
+a,
+[role="button"] {
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+/* No transitions on layout affecting elements to prevent CLS */
+
+/* Better focus states */
+button:focus,
+a:focus {
+  outline: 2px solid #10b981;
+  outline-offset: 2px;
+}
+
+/* Ensure proper text direction for numbers */
+.dir-ltr {
+  direction: ltr;
+  text-align: left;
+}
